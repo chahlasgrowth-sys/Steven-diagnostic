@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f6f4ef">
+<title>SL Home Group | Next-Home Conversion Diagnostic</title>
+<style>
+:root {
+  --navy:#0F172A;
+  --navy2:#1d2b43;
+  --gold:#ad9566;
+  --cream:#f6f4ef;
+  --white:#fff;
+  --ink:#263342;
+  --muted:#77818d;
+  --line:#e8e4db;
+  --red:#a65d52;
+  --shadow:0 18px 55px rgba(15,23,42,.07);
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  line-height:1.6;
+}
+.page {
+  width:min(100% - 30px,760px);
+  margin:0 auto;
+  padding:28px 0 55px;
+}
+.topbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding-bottom:22px;
+  border-bottom:1px solid var(--line);
+}
+.brand {
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:2.6px;
+  color:var(--navy);
+}
+.brand span { color:var(--gold); }
+.topnote {
+  font-size:9px;
+  color:var(--muted);
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+}
+.hero { padding:54px 0 32px; }
+.eyebrow {
+  color:var(--gold);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:2.5px;
+  text-transform:uppercase;
+  margin-bottom:14px;
+}
+h1 {
+  font-family:Georgia,"Times New Roman",serif;
+  font-weight:400;
+  font-size:clamp(36px,7vw,53px);
+  line-height:1.12;
+  letter-spacing:-.7px;
+  color:var(--navy);
+  margin:0 0 18px;
+}
+.hero p {
+  max-width:610px;
+  color:#697482;
+  font-size:14px;
+  line-height:1.85;
+  margin:0;
+}
+.goldline {
+  height:2px;
+  width:48px;
+  background:var(--gold);
+  margin-top:25px;
+}
+.intro {
+  background:var(--navy);
+  color:#fff;
+  padding:23px 25px;
+  border-radius:4px;
+  margin-bottom:22px;
+  box-shadow:var(--shadow);
+}
+.intro .label {
+  font-size:9px;
+  letter-spacing:2px;
+  color:#c7b58f;
+  text-transform:uppercase;
+  margin-bottom:8px;
+}
+.intro p {
+  font-size:13px;
+  line-height:1.8;
+  color:#e0e5eb;
+  margin:0;
+}
+.formcard,.resultcard {
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:4px;
+  box-shadow:var(--shadow);
+}
+.formcard { padding:27px; }
+.sectionhead {
+  display:flex;
+  gap:12px;
+  align-items:center;
+  margin-bottom:8px;
+}
+.num {
+  font-family:Georgia,serif;
+  color:var(--gold);
+  font-size:25px;
+}
+.sectionhead h2 {
+  font-family:Georgia,serif;
+  font-size:22px;
+  font-weight:400;
+  color:var(--navy);
+  margin:0;
+}
+.sub {
+  font-size:12px;
+  color:var(--muted);
+  margin:0 0 22px;
+}
+.stage {
+  padding:17px 0;
+  border-top:1px solid var(--line);
+}
+.stagetop {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:10px;
+}
+.stagename {
+  font-size:13px;
+  font-weight:650;
+  color:var(--navy);
+}
+.stagedetail {
+  font-size:11px;
+  color:var(--muted);
+  margin-top:3px;
+}
+.stageindex {
+  font-family:Georgia,serif;
+  color:var(--gold);
+  font-size:19px;
+}
+input[type=number] {
+  width:100%;
+  padding:13px 14px;
+  border:1px solid #e3e0d8;
+  border-radius:3px;
+  background:#fdfcf9;
+  color:var(--navy);
+  font-size:16px;
+  outline:none;
+}
+input:focus {
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(173,149,102,.12);
+}
+input::placeholder { color:#b2b5b8; }
+.hint {
+  font-size:10px;
+  color:#9299a1;
+  margin-top:6px;
+}
+.error {
+  display:none;
+  background:#fbf1ef;
+  border-left:3px solid var(--red);
+  color:#8f4b43;
+  padding:11px 13px;
+  font-size:12px;
+  margin-top:15px;
+}
+.primary {
+  width:100%;
+  border:0;
+  background:var(--navy);
+  color:#fff;
+  padding:16px 18px;
+  margin-top:22px;
+  border-radius:3px;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1.6px;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:.2s;
+}
+.primary:hover {
+  background:var(--navy2);
+  transform:translateY(-1px);
+}
+.privacy {
+  text-align:center;
+  color:#9299a1;
+  font-size:10px;
+  line-height:1.7;
+  max-width:510px;
+  margin:15px auto 0;
+}
+#result {
+  display:none;
+  margin-top:25px;
+  scroll-margin-top:18px;
+}
+.resulthead {
+  background:var(--navy);
+  padding:25px 27px;
+  color:#fff;
+}
+.resulthead .eyebrow { margin-bottom:7px; }
+.resulthead h2 {
+  font-family:Georgia,serif;
+  font-size:26px;
+  line-height:1.25;
+  font-weight:400;
+  margin:0;
+}
+.resultbody { padding:25px 27px 28px; }
+.resultlabel {
+  font-size:9px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--gold);
+  font-weight:700;
+  margin-bottom:8px;
+}
+.weaktitle {
+  font-family:Georgia,serif;
+  font-size:25px;
+  line-height:1.25;
+  color:var(--navy);
+  margin-bottom:10px;
+}
+.explain {
+  font-size:13px;
+  line-height:1.8;
+  color:#697482;
+  margin:0 0 20px;
+}
+.metrics {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:11px;
+  margin:18px 0 25px;
+}
+.metric {
+  background:#f8f7f3;
+  border:1px solid var(--line);
+  padding:15px;
+}
+.metric strong {
+  display:block;
+  font-family:Georgia,serif;
+  font-size:28px;
+  font-weight:400;
+  color:var(--navy);
+}
+.metric span {
+  font-size:9px;
+  color:var(--muted);
+  letter-spacing:.8px;
+  text-transform:uppercase;
+}
+.minorheading {
+  font-family:Georgia,serif;
+  font-size:19px;
+  font-weight:400;
+  color:var(--navy);
+  margin:0 0 12px;
+}
+.rowitem {
+  padding:11px 0;
+  border-bottom:1px solid var(--line);
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:10px;
+  font-size:11px;
+}
+.rowname { color:#596575; }
+.rowvalue {
+  color:var(--navy);
+  font-weight:700;
+  white-space:nowrap;
+}
+.bar {
+  height:5px;
+  background:#eeeae2;
+  margin-top:7px;
+  overflow:hidden;
+}
+.fill {
+  height:100%;
+  background:var(--gold);
+}
+.insight {
+  background:#f8f7f3;
+  border-left:3px solid var(--gold);
+  padding:16px 18px;
+  margin-top:23px;
+}
+.insight strong {
+  display:block;
+  font-size:11px;
+  color:var(--navy);
+  margin-bottom:6px;
+}
+.insight p,.next p {
+  font-size:12px;
+  color:#687482;
+  line-height:1.8;
+  margin:0;
+}
+.next {
+  padding-top:20px;
+  margin-top:21px;
+  border-top:1px solid var(--line);
+}
+.next h3 {
+  font-family:Georgia,serif;
+  font-size:19px;
+  font-weight:400;
+  color:var(--navy);
+  margin:0 0 7px;
+}
+.actions {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:23px;
+}
+.action {
+  padding:13px 10px;
+  border:1px solid var(--navy);
+  border-radius:3px;
+  background:#fff;
+  color:var(--navy);
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  cursor:pointer;
+}
+.action.dark {
+  background:var(--navy);
+  color:#fff;
+}
+.disclaimer {
+  font-size:10px;
+  color:#9299a1;
+  line-height:1.7;
+  margin-top:17px;
+}
+.footer {
+  text-align:center;
+  padding-top:32px;
+  color:#9299a1;
+  font-size:9px;
+  letter-spacing:1px;
+}
+.footer strong {
+  color:var(--navy);
+  letter-spacing:2px;
+}
+@media(max-width:520px) {
+  .page { padding-top:20px; }
+  .hero { padding:40px 0 27px; }
+  .formcard { padding:21px 17px; }
+  .intro { padding:20px; }
+  .resulthead { padding:22px 19px; }
+  .resultbody { padding:21px 18px; }
+  .actions { grid-template-columns:1fr; }
+  .topnote { font-size:8px; }
+}
+</style>
+</head>
+
+<body>
+<main class="page">
+
+<header class="topbar">
+  <div class="brand">SL HOME <span>GROUP</span></div>
+  <div class="topnote">Private Conversion Diagnostic</div>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">Prepared for Steve Lonnen</div>
+  <h1>From Home Sale<br>to the Next Home.</h1>
+  <p>
+    A focused review of one transition in your client journey:
+    when a seller has a next move in mind, how consistently does
+    that relationship continue into the next purchase?
+  </p>
+  <div class="goldline"></div>
+</section>
+
+<section class="intro">
+  <div class="label">Seller-to-next-home pathway</div>
+  <p>
+    Use one consistent reporting period. Start with seller clients
+    who indicated that they expected to move or purchase another
+    home after selling. Then follow how many progressed through
+    a documented next-home plan, a buyer consultation, representation,
+    and a completed purchase.
+  </p>
+</section>
+
+<section class="formcard">
+  <div class="sectionhead">
+    <span class="num">01</span>
+    <h2>Map the Client Transition</h2>
+  </div>
+
+  <p class="sub">
+    Enter counts for the same cohort and time period.
+    Approximate figures are suitable for an initial screen.
+  </p>
+
+  <div class="stage">
+    <div class="stagetop">
+      <div>
+        <div class="stagename">Seller Clients with a Next Move</div>
+        <div class="stagedetail">
+          Clients who sold and indicated a subsequent move or purchase
+        </div>
+      </div>
+      <div class="stageindex">01</div>
+    </div>
+    <input id="s1" type="number" min="0" step="1" placeholder="e.g. 24">
+    <div class="hint">
+      This is the starting cohort, not all seller transactions.
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="stagetop">
+      <div>
+        <div class="stagename">Next-Home Plan Documented</div>
+        <div class="stagedetail">
+          A next-home timeline, location, or plan was recorded
+        </div>
+      </div>
+      <div class="stageindex">02</div>
+    </div>
+    <input id="s2" type="number" min="0" step="1" placeholder="e.g. 19">
+  </div>
+
+  <div class="stage">
+    <div class="stagetop">
+      <div>
+        <div class="stagename">Buyer Consultation Completed</div>
+        <div class="stagedetail">
+          A dedicated conversation about the next purchase took place
+        </div>
+      </div>
+      <div class="stageindex">03</div>
+    </div>
+    <input id="s3" type="number" min="0" step="1" placeholder="e.g. 14">
+  </div>
+
+  <div class="stage">
+    <div class="stagetop">
+      <div>
+        <div class="stagename">Buyer Representation Secured</div>
+        <div class="stagedetail">
+          The client chose your team to represent the next purchase
+        </div>
+      </div>
+      <div class="stageindex">04</div>
+    </div>
+    <input id="s4" type="number" min="0" step="1" placeholder="e.g. 11">
+  </div>
+
+  <div class="stage">
+    <div class="stagetop">
+      <div>
+        <div class="stagename">Next Purchase Closed</div>
+        <div class="stagedetail">
+          The subsequent purchase reached closing
+        </div>
+      </div>
+      <div class="stageindex">05</div>
+    </div>
+    <input id="s5" type="number" min="0" step="1" placeholder="e.g. 8">
+  </div>
+
+  <div class="error" id="error" role="alert"></div>
+
+  <button class="primary" onclick="runDiagnostic()">
+    Reveal My Conversion Gap
+  </button>
+
+  <p class="privacy">
+    Your figures are calculated locally in this browser.
+    No names, addresses, contact details, or client-level records
+    are requested or stored by this page.
+  </p>
+</section>
+
+<section id="result" aria-live="polite">
+  <div class="resultcard">
+
+    <div class="resulthead">
+      <div class="eyebrow">Your diagnostic results</div>
+      <h2>Next-Home Conversion<br>Review</h2>
+    </div>
+
+    <div class="resultbody">
+
+      <div class="resultlabel">Weakest transition to examine</div>
+      <div class="weaktitle" id="weakTitle">—</div>
+      <p class="explain" id="weakExplain"></p>
+
+      <div class="metrics">
+        <div class="metric">
+          <strong id="weakRate">—</strong>
+          <span>Conversion at this stage</span>
+        </div>
+        <div class="metric">
+          <strong id="weakDrop">—</strong>
+          <span>Did not advance</span>
+        </div>
+      </div>
+
+      <h3 class="minorheading">The remaining transitions</h3>
+      <div id="breakdown"></div>
+
+      <div class="insight">
+        <strong>What this means in practice</strong>
+        <p id="meaning"></p>
+      </div>
+
+      <div class="next">
+        <h3>A calm next step</h3>
+        <p id="nextStep">
+          If you'd like a second set of eyes on how this stage operates
+          in your workflow, reply to my email with your cohort numbers
+          or a quick note — no obligation.
+        </p>
+      </div>
+
+      <div class="actions">
+        <button class="action dark" onclick="emailResults()">
+          Email My Results
+        </button>
+        <button class="action" onclick="copyResults()">
+          Copy Summary
+        </button>
+      </div>
+
+      <p class="disclaimer">
+        This is an initial screening, not a conclusion about lost clients
+        or revenue. The lowest conversion rate and the largest numerical
+        drop-off are indicators for investigation, not a final judgment.
+        A client may have changed plans, delayed a move, or purchased
+        elsewhere for reasons unrelated to the process. Validate the
+        cohort and underlying records before making operational decisions.
+      </p>
+
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <strong>SHARD MEDIA</strong><br><br>
+  Revenue diagnosis before strategy.
+</footer>
+
+</main>
+
+<script>
+let latestSummary = '';
+
+const names = [
+  'Seller clients with a next move',
+  'Next-home plan documented',
+  'Buyer consultation completed',
+  'Buyer representation secured',
+  'Next purchase closed'
+];
+
+const transitions = [
+  'Next move identified → Plan documented',
+  'Plan documented → Buyer consultation',
+  'Buyer consultation → Representation',
+  'Representation → Purchase closed'
+];
+
+const meanings = [
+  'The largest proportional decline appears before a clear next-home plan is recorded. The review should establish whether the client’s intended move, timing, and next contact are captured before the sale relationship winds down.',
+
+  'The next-home plan exists, but fewer clients reach a dedicated buyer consultation. The handoff may be stopping at a recorded intention instead of becoming a scheduled conversation about timing, location, and purchase requirements.',
+
+  'Clients are discussing the next purchase, but fewer choose the team for representation. The consultation, expectations, service plan, and follow-through deserve review before assuming the issue is lead volume.',
+
+  'Representation is secured, but fewer subsequent purchases reach closing. Review client readiness, financing or property constraints, search continuity, and transaction outcomes before attributing the decline to follow-up.'
+];
+
+const nextSteps = [
+  'Compare a sample of these sellers and check whether the next-home intention, expected timing, and assigned follow-up owner were recorded before or immediately after the sale closed.',
+
+  'Review clients with a documented next-home plan but no completed buyer consultation. Check whether a specific meeting was proposed, scheduled, and followed through.',
+
+  'Compare consultations that resulted in representation with those that did not. Review the client’s criteria, timing, service expectations, and the next action agreed at the end of the meeting.',
+
+  'Review represented clients whose next purchase did not close. Separate delayed or cancelled plans from transactions lost to another representative, financing issues, or changed circumstances.'
+];
+
+function runDiagnostic() {
+  const error = document.getElementById('error');
+  error.style.display = 'none';
+
+  const v = [1,2,3,4,5].map(i => {
+    const x = document.getElementById('s' + i).value.trim();
+    return x === '' ? NaN : Number(x);
+  });
+
+  if (v.some(x => !Number.isFinite(x) ||
+                  !Number.isInteger(x) || x < 0)) {
+    error.textContent =
+      'Please enter a whole number of zero or greater in every stage.';
+    error.style.display = 'block';
+    return;
+  }
+
+  if (v[0] === 0) {
+    error.textContent =
+      'A starting cohort of zero means there is no denominator, so conversion cannot be calculated. Enter at least one eligible seller client.';
+    error.style.display = 'block';
+    return;
+  }
+
+  for (let i = 1; i < v.length; i++) {
+    if (v[i] > v[i - 1]) {
+      error.textContent =
+        'Please check the cohort counts. A later stage cannot exceed the number in the preceding stage. Use the same cohort and reporting period for every entry.';
+      error.style.display = 'block';
+      return;
+    }
+  }
+
+  const data = [];
+
+  for (let i = 0; i < 4; i++) {
+    data.push({
+      rate: v[i] === 0 ? 0 : (v[i + 1] / v[i]) * 100,
+      drop: v[i] - v[i + 1],
+      index: i
+    });
+  }
+
+  const weakest = data.reduce((a, b) =>
+    b.rate < a.rate ? b : a
+  );
+
+  document.getElementById('weakTitle').textContent =
+    transitions[weakest.index];
+
+  document.getElementById('weakRate').textContent =
+    weakest.rate.toFixed(1) + '%';
+
+  document.getElementById('weakDrop').textContent =
+    weakest.drop.toLocaleString();
+
+  document.getElementById('weakExplain').textContent =
+    meanings[weakest.index];
+
+  document.getElementById('meaning').textContent =
+    meanings[weakest.index];
+
+  document.getElementById('nextStep').textContent =
+    nextSteps[weakest.index] +
+    ' If you would like a second set of eyes on this stage, reply to my email with your cohort numbers or a quick note — no obligation.';
+
+  const breakdown = document.getElementById('breakdown');
+  breakdown.innerHTML = '';
+
+  data.forEach((d, i) => {
+    const row = document.createElement('div');
+    row.className = 'rowitem';
+
+    const left = document.createElement('div');
+
+    const label = document.createElement('div');
+    label.className = 'rowname';
+    label.textContent = transitions[i];
+
+    const bar = document.createElement('div');
+    bar.className = 'bar';
+
+    const fill = document.createElement('div');
+    fill.className = 'fill';
+    fill.style.width = d.rate + '%';
+
+    bar.appendChild(fill);
+    left.appendChild(label);
+    left.appendChild(bar);
+
+    const val = document.createElement('div');
+    val.className = 'rowvalue';
+    val.textContent =
+      d.rate.toFixed(1) + '% · ' + d.drop + ' drop-off';
+
+    row.appendChild(left);
+    row.appendChild(val);
+    breakdown.appendChild(row);
+  });
+
+  const overall = (v[4] / v[0]) * 100;
+
+  latestSummary =
+`SHARD MEDIA — NEXT-HOME CONVERSION DIAGNOSTIC
+Prepared for: Steve Lonnen | SL Home Group
+
+COHORT FUNNEL
+${names.map((n,i) => n + ': ' + v[i]).join('\n')}
+
+Overall starting-cohort-to-closed-purchase conversion: ${overall.toFixed(1)}%
+
+WEAKEST TRANSITION: ${transitions[weakest.index]}
+Conversion: ${weakest.rate.toFixed(1)}%
+Numerical drop-off: ${weakest.drop}
+
+INTERPRETATION:
+${meanings[weakest.index]}
+
+SUGGESTED REVIEW:
+${nextSteps[weakest.index]}
+
+This is an initial screening, not a conclusion about lost clients or revenue. The lowest conversion rate and numerical drop-off are indicators for investigation. Validate the cohort and underlying records before making operational decisions.`;
+
+  const result = document.getElementById('result');
+  result.style.display = 'block';
+
+  setTimeout(() => {
+    result.scrollIntoView({
+      behavior:'smooth',
+      block:'start'
+    });
+  }, 100);
+}
+
+function emailResults() {
+  if (!latestSummary) return;
+
+  const subject = encodeURIComponent(
+    'Steve Lonnen — Next-Home Conversion Diagnostic'
+  );
+
+  const body = encodeURIComponent(latestSummary);
+
+  window.location.href =
+    'mailto:shahla@shardmediaagency.com?subject=' +
+    subject + '&body=' + body;
+}
+
+async function copyResults() {
+  if (!latestSummary) return;
+
+  try {
+    await navigator.clipboard.writeText(latestSummary);
+    alert('Your diagnostic summary has been copied.');
+  } catch(e) {
+    const t = document.createElement('textarea');
+    t.value = latestSummary;
+    document.body.appendChild(t);
+    t.select();
+    document.execCommand('copy');
+    t.remove();
+    alert('Your diagnostic summary has been copied.');
+  }
+}
+</script>
+</body>
+</html>
